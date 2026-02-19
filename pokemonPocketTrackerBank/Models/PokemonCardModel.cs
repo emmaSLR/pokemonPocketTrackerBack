@@ -2,7 +2,7 @@
 
 namespace pokemonPocketTrackerBank.Models
 {
-    public class PokemonCard : BaseCard
+    public class PokemonCardModel : BaseCardModel
     {
         public int HP { get; set; }
         public EnergyType EnergyType { get; set; } 

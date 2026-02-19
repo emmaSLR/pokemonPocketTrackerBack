@@ -8,37 +8,37 @@ namespace pokemonPocketTrackerBank.Properties
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        public DbSet<BaseCard> Cards => Set<BaseCard>();
-        public DbSet<Extension> Extensions => Set<Extension>();
-        public DbSet<Serie> Series => Set<Serie>();
+        public DbSet<BaseCardModel> Cards => Set<BaseCardModel>();
+        public DbSet<ExtensionModel> Extensions => Set<ExtensionModel>();
+        public DbSet<SerieModel> Series => Set<SerieModel>();
 
-        public DbSet<Player> Players => Set<Player>();
-        public DbSet<PlayerCard> PlayerCards => Set<PlayerCard>();
+        public DbSet<PlayerModel> Players => Set<PlayerModel>();
+        public DbSet<PlayerCardModel> PlayerCards => Set<PlayerCardModel>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
-            modelBuilder.Entity<BaseCard>()
+            modelBuilder.Entity<BaseCardModel>()
                 .HasDiscriminator<string>("CardType")
-                .HasValue<PokemonCard>("Pokemon")
-                .HasValue<TrainerCard>("Trainer");
+                .HasValue<PokemonCardModel>("Pokemon")
+                .HasValue<TrainerCardModel>("Trainer");
 
-            modelBuilder.Entity<Extension>()
+            modelBuilder.Entity<ExtensionModel>()
                 .HasOne(e => e.Serie)
                 .WithMany(s => s.Extensions)
                 .HasForeignKey(e => e.SerieId);
 
-            modelBuilder.Entity<PlayerCard>()
+            modelBuilder.Entity<PlayerCardModel>()
             .HasKey(pc => new { pc.PlayerId, pc.CardId });
 
             // One card model can be owned by several players
-            modelBuilder.Entity<PlayerCard>()
+            modelBuilder.Entity<PlayerCardModel>()
                 .HasOne(pc => pc.Player)
                 .WithMany(p => p.Inventory)
                 .HasForeignKey(pc => pc.PlayerId);
 
             //One player can own only once each model of card
-            modelBuilder.Entity<PlayerCard>()
+            modelBuilder.Entity<PlayerCardModel>()
                 .HasOne(pc => pc.Card)
                 .WithMany()
                 .HasForeignKey(pc => pc.CardId);

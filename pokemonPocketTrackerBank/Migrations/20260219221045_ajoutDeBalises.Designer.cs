@@ -10,8 +10,8 @@ using pokemonPocketTrackerBank.Properties;
 namespace pokemonPocketTrackerBank.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260219005153_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260219221045_ajoutDeBalises")]
+    partial class ajoutDeBalises
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -19,7 +19,7 @@ namespace pokemonPocketTrackerBank.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.3");
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.BaseCard", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.BaseCardModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -27,7 +27,7 @@ namespace pokemonPocketTrackerBank.Migrations
 
                     b.Property<string>("CardType")
                         .IsRequired()
-                        .HasMaxLength(8)
+                        .HasMaxLength(13)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ExtensionId")
@@ -40,22 +40,21 @@ namespace pokemonPocketTrackerBank.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Rarity")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("Rarity")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ExtensionId");
 
-                    b.ToTable("Cards");
+                    b.ToTable("cards");
 
-                    b.HasDiscriminator<string>("CardType").HasValue("BaseCard");
+                    b.HasDiscriminator<string>("CardType").HasValue("BaseCardModel");
 
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Extension", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.ExtensionModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -72,25 +71,10 @@ namespace pokemonPocketTrackerBank.Migrations
 
                     b.HasIndex("SerieId");
 
-                    b.ToTable("Extensions");
+                    b.ToTable("extensions");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Player", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Players");
-                });
-
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PlayerCard", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PlayerCardModel", b =>
                 {
                     b.Property<int>("PlayerId")
                         .HasColumnType("INTEGER");
@@ -111,16 +95,31 @@ namespace pokemonPocketTrackerBank.Migrations
 
                     b.HasIndex("CardId");
 
-                    b.ToTable("PlayerCards");
+                    b.ToTable("playerCards");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Serie", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PlayerModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("SerieName")
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("players");
+                });
+
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.SerieModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -129,9 +128,9 @@ namespace pokemonPocketTrackerBank.Migrations
                     b.ToTable("Series");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PokemonCard", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PokemonCardModel", b =>
                 {
-                    b.HasBaseType("pokemonPocketTrackerBank.Models.BaseCard");
+                    b.HasBaseType("pokemonPocketTrackerBank.Models.BaseCardModel");
 
                     b.Property<int>("EnergyType")
                         .HasColumnType("INTEGER");
@@ -142,23 +141,26 @@ namespace pokemonPocketTrackerBank.Migrations
                     b.Property<int>("Level")
                         .HasColumnType("INTEGER");
 
+                    b.ToTable("cards");
+
                     b.HasDiscriminator().HasValue("Pokemon");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.TrainerCard", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.TrainerCardModel", b =>
                 {
-                    b.HasBaseType("pokemonPocketTrackerBank.Models.BaseCard");
+                    b.HasBaseType("pokemonPocketTrackerBank.Models.BaseCardModel");
 
-                    b.Property<string>("TrainerType")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("TrainerType")
+                        .HasColumnType("INTEGER");
+
+                    b.ToTable("cards");
 
                     b.HasDiscriminator().HasValue("Trainer");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.BaseCard", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.BaseCardModel", b =>
                 {
-                    b.HasOne("pokemonPocketTrackerBank.Models.Extension", "Extension")
+                    b.HasOne("pokemonPocketTrackerBank.Models.ExtensionModel", "Extension")
                         .WithMany("Cards")
                         .HasForeignKey("ExtensionId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -167,9 +169,9 @@ namespace pokemonPocketTrackerBank.Migrations
                     b.Navigation("Extension");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Extension", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.ExtensionModel", b =>
                 {
-                    b.HasOne("pokemonPocketTrackerBank.Models.Serie", "Serie")
+                    b.HasOne("pokemonPocketTrackerBank.Models.SerieModel", "Serie")
                         .WithMany("Extensions")
                         .HasForeignKey("SerieId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -178,15 +180,15 @@ namespace pokemonPocketTrackerBank.Migrations
                     b.Navigation("Serie");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PlayerCard", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PlayerCardModel", b =>
                 {
-                    b.HasOne("pokemonPocketTrackerBank.Models.BaseCard", "Card")
+                    b.HasOne("pokemonPocketTrackerBank.Models.BaseCardModel", "Card")
                         .WithMany()
                         .HasForeignKey("CardId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("pokemonPocketTrackerBank.Models.Player", "Player")
+                    b.HasOne("pokemonPocketTrackerBank.Models.PlayerModel", "Player")
                         .WithMany("Inventory")
                         .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -197,17 +199,17 @@ namespace pokemonPocketTrackerBank.Migrations
                     b.Navigation("Player");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Extension", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.ExtensionModel", b =>
                 {
                     b.Navigation("Cards");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Player", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.PlayerModel", b =>
                 {
                     b.Navigation("Inventory");
                 });
 
-            modelBuilder.Entity("pokemonPocketTrackerBank.Models.Serie", b =>
+            modelBuilder.Entity("pokemonPocketTrackerBank.Models.SerieModel", b =>
                 {
                     b.Navigation("Extensions");
                 });

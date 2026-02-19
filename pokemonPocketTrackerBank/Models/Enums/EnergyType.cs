@@ -1,6 +1,5 @@
 ﻿namespace pokemonPocketTrackerBank.Models.Enums
 {
-    // Models/Enums/EnergyType.cs
     public enum EnergyType
     {
         Colorless,

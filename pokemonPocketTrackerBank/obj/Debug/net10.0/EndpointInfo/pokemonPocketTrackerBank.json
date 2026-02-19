@@ -5,240 +5,82 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Cards": {
-      "get": {
-        "tags": [
-          "Cards"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BaseCard"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BaseCard"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BaseCard"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Cards/pokemon": {
+    "/api/Extension": {
       "post": {
         "tags": [
-          "Cards"
+          "Extension"
         ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PokemonCard"
+                "$ref": "#/components/schemas/ExtensionCreateDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/PokemonCard"
+                "$ref": "#/components/schemas/ExtensionCreateDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/PokemonCard"
+                "$ref": "#/components/schemas/ExtensionCreateDto"
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/PokemonCard"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PokemonCard"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PokemonCard"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Cards/trainer": {
-      "post": {
-        "tags": [
-          "Cards"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TrainerCard"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TrainerCard"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/TrainerCard"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/TrainerCard"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TrainerCard"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TrainerCard"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Cards/{id}": {
-      "delete": {
-        "tags": [
-          "Cards"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Extensions": {
-      "get": {
-        "tags": [
-          "Extensions"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Extension"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Extension"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Extension"
-                  }
-                }
-              }
-            }
           }
         }
       },
-      "post": {
+      "get": {
         "tags": [
-          "Extensions"
+          "Extension"
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Extension"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Extension"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Extension"
-              }
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SerieId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
-        },
+        ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Extension"
+                  "$ref": "#/components/schemas/ExtensionModel"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Extension"
+                  "$ref": "#/components/schemas/ExtensionModel"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Extension"
+                  "$ref": "#/components/schemas/ExtensionModel"
                 }
               }
             }
@@ -246,10 +88,10 @@
         }
       }
     },
-    "/api/Extensions/{id}": {
-      "delete": {
+    "/api/Extension/{id}": {
+      "put": {
         "tags": [
-          "Extensions"
+          "Extension"
         ],
         "parameters": [
           {
@@ -262,124 +104,38 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Players": {
-      "post": {
-        "tags": [
-          "Players"
-        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Player"
+                "$ref": "#/components/schemas/ExtensionUpdateDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Player"
+                "$ref": "#/components/schemas/ExtensionUpdateDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Player"
+                "$ref": "#/components/schemas/ExtensionUpdateDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Player"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Player"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Player"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Players/{playerId}/add-card/{cardId}": {
-      "post": {
-        "tags": [
-          "Players"
-        ],
-        "parameters": [
-          {
-            "name": "playerId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "cardId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "owned",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "wanted",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "favorite",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
             "description": "OK"
           }
         }
-      }
-    },
-    "/api/Players/{playerId}/inventory": {
-      "get": {
+      },
+      "delete": {
         "tags": [
-          "Players"
+          "Extension"
         ],
         "parameters": [
           {
-            "name": "playerId",
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
@@ -396,42 +152,6 @@
       }
     },
     "/api/Series": {
-      "get": {
-        "tags": [
-          "Series"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Serie"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Serie"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Serie"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "post": {
         "tags": [
           "Series"
@@ -440,17 +160,193 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Serie"
+                "$ref": "#/components/schemas/SerieCreateDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Serie"
+                "$ref": "#/components/schemas/SerieCreateDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Serie"
+                "$ref": "#/components/schemas/SerieCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Series"
+        ],
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Series/{id}": {
+      "get": {
+        "tags": [
+          "Series"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieModel"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Series"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SerieUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SerieUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SerieUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Series"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Series/search": {
+      "post": {
+        "tags": [
+          "Series"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SerieSearchDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SerieSearchDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SerieSearchDto"
               }
             }
           }
@@ -461,17 +357,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Serie"
+                  "$ref": "#/components/schemas/SerieModel"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Serie"
+                  "$ref": "#/components/schemas/SerieModel"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Serie"
+                  "$ref": "#/components/schemas/SerieModel"
                 }
               }
             }
@@ -482,7 +378,7 @@
   },
   "components": {
     "schemas": {
-      "BaseCard": {
+      "BaseCardModel": {
         "required": [
           "name",
           "rarity"
@@ -502,11 +398,10 @@
             "format": "int32"
           },
           "extension": {
-            "$ref": "#/components/schemas/Extension"
+            "$ref": "#/components/schemas/ExtensionModel"
           },
           "rarity": {
-            "minLength": 1,
-            "type": "string"
+            "$ref": "#/components/schemas/Rarity"
           },
           "illustration": {
             "type": "string",
@@ -515,25 +410,24 @@
         },
         "additionalProperties": false
       },
-      "EnergyType": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "type": "integer",
-        "format": "int32"
+      "ExtensionCreateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "serieId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
       },
-      "Extension": {
+      "ExtensionModel": {
         "required": [
-          "name"
+          "name",
+          "serieId"
         ],
         "type": "object",
         "properties": {
@@ -550,19 +444,60 @@
             "format": "int32"
           },
           "serie": {
-            "$ref": "#/components/schemas/Serie"
+            "$ref": "#/components/schemas/SerieModel"
           },
           "cards": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/BaseCard"
+              "$ref": "#/components/schemas/BaseCardModel"
             },
             "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "Player": {
+      "ExtensionUpdateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "serieId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Rarity": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SerieCreateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SerieModel": {
         "required": [
           "name"
         ],
@@ -576,146 +511,35 @@
             "minLength": 1,
             "type": "string"
           },
-          "inventory": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlayerCard"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "PlayerCard": {
-        "type": "object",
-        "properties": {
-          "playerId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "player": {
-            "$ref": "#/components/schemas/Player"
-          },
-          "cardId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "card": {
-            "$ref": "#/components/schemas/BaseCard"
-          },
-          "ownedCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "wantedCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "isFavorite": {
-            "type": "boolean"
-          }
-        },
-        "additionalProperties": false
-      },
-      "PokemonCard": {
-        "required": [
-          "name",
-          "rarity"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "extensionId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "extension": {
-            "$ref": "#/components/schemas/Extension"
-          },
-          "rarity": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "illustration": {
-            "type": "string",
-            "nullable": true
-          },
-          "hp": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "energyType": {
-            "$ref": "#/components/schemas/EnergyType"
-          },
-          "level": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Serie": {
-        "required": [
-          "serieName"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "serieName": {
-            "minLength": 1,
-            "type": "string"
-          },
           "extensions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Extension"
+              "$ref": "#/components/schemas/ExtensionModel"
             },
             "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "TrainerCard": {
-        "required": [
-          "name",
-          "rarity"
-        ],
+      "SerieSearchDto": {
         "type": "object",
         "properties": {
           "id": {
             "type": "integer",
-            "format": "int32"
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "extensionId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "extension": {
-            "$ref": "#/components/schemas/Extension"
-          },
-          "rarity": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "illustration": {
-            "type": "string",
+            "format": "int32",
             "nullable": true
           },
-          "trainerType": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SerieUpdateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
             "type": "string",
             "nullable": true
           }
@@ -726,13 +550,7 @@
   },
   "tags": [
     {
-      "name": "Cards"
-    },
-    {
-      "name": "Extensions"
-    },
-    {
-      "name": "Players"
+      "name": "Extension"
     },
     {
       "name": "Series"
