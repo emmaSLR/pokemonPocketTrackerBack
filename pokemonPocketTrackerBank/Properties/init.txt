@@ -1,0 +1,6 @@
+Pour créer la base de données :
+Installe l'outil : dotnet tool install --global dotnet-ef
+
+Créé la migration : dotnet ef migrations add InitialCreate
+
+Applique : dotnet ef database update
