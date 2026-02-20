@@ -9,11 +9,11 @@ namespace pokemonPocketTrackerBank.Controllers
 
     [ApiController]
     [Route("api/[controller]")]
-    public class ExtensionController : ControllerBase
+    public class ExtensionsController : ControllerBase
     {
         private readonly IExtensionService _ExtensionService;
 
-        public ExtensionController(IExtensionService ExtensionService)
+        public ExtensionsController(IExtensionService ExtensionService)
         {
             _ExtensionService = ExtensionService;
         }

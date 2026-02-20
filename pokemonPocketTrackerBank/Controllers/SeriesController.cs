@@ -2,6 +2,7 @@
 using pokemonPocketTrackerBank.DTOs;
 using pokemonPocketTrackerBank.Models;
 using pokemonPocketTrackerBank.Services;
+using static pokemonPocketTrackerBank.DTOs.ExtensionDTOs;
 
 namespace pokemonPocketTrackerBank.Controllers
 {
@@ -11,10 +12,12 @@ namespace pokemonPocketTrackerBank.Controllers
     public class SeriesController : ControllerBase
     {
         private readonly ISerieService _serieService;
+        private readonly IExtensionService _extensionService;
 
-        public SeriesController(ISerieService serieService)
+        public SeriesController(ISerieService serieService, IExtensionService extensionService)
         {
             _serieService = serieService;
+            _extensionService = extensionService;
         }
 
         [HttpPost]
@@ -45,6 +48,15 @@ namespace pokemonPocketTrackerBank.Controllers
             return Ok(serie);
         }
 
+        [HttpGet("{serieId}/extensions")]
+        public async Task<ActionResult<IEnumerable<ExtensionReadDto>>> GetExtensionsBySerie(int serieId)
+        {
+            // On pourrait vérifier ici si la série existe avant, mais le service 
+            // retournera simplement une liste vide si l'ID est inconnu.
+            var extensions = await _extensionService.GetBySerieIdAsync(serieId);
+            return Ok(extensions);
+        }
+
         [HttpGet]
         public async Task<ActionResult<SerieModel>> GetAll([FromQuery] SerieSearchDto? dto)
         {
@@ -60,7 +72,7 @@ namespace pokemonPocketTrackerBank.Controllers
         }
 
         [HttpPost("search")] // Utiliser POST pour pouvoir envoyer le JSON de recherche
-        public async Task<ActionResult<SerieModel>> SearchSerie([FromBody] SerieSearchDto dto)
+        private async Task<ActionResult<SerieModel>> SearchSerie([FromBody] SerieSearchDto dto)
         {
             var serie = await _serieService.SearchSerieAsync(dto);
 
